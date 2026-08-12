@@ -1,0 +1,54 @@
+<section class="head">
+  <h1>Shopping cart</h1>
+  <a routerLink="/">Continue shopping</a>
+</section>
+
+@if (cart.cartItems().length === 0) {
+  <p class="empty">Your cart is empty.</p>
+} @else {
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Price</th>
+          <th>Qty</th>
+          <th>Total</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of cart.cartItems(); track item.product.id) {
+          <tr>
+            <td class="product">
+              <img [src]="item.product.image" [alt]="item.product.title" />
+              <div>
+                <a [routerLink]="['/products', item.product.id]">{{ item.product.title }}</a>
+                <span>{{ item.product.category }}</span>
+              </div>
+            </td>
+            <td>{{ item.product.price | currency }}</td>
+            <td>
+              <input
+                type="number"
+                min="1"
+                [value]="item.quantity"
+                (change)="updateQuantity(item.product.id, $any($event.target).value)"
+              />
+            </td>
+            <td>{{ item.product.price * item.quantity | currency }}</td>
+            <td>
+              <button type="button" class="link" (click)="cart.remove(item.product.id)">Remove</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="summary">
+    <p>Items: <strong>{{ cart.totalCount() }}</strong></p>
+    <p>Total: <strong>{{ cart.totalPrice() | currency }}</strong></p>
+    <button type="button" class="btn" (click)="cart.clear()">Clear cart</button>
+  </div>
+}

@@ -1,0 +1,47 @@
+<section class="toolbar">
+  <h1>Products</h1>
+  <div class="categories">
+    <button
+      type="button"
+      class="chip"
+      [class.active]="selectedCategory() === 'all'"
+      (click)="selectCategory('all')"
+    >
+      All
+    </button>
+    @for (cat of categories(); track cat) {
+      <button
+        type="button"
+        class="chip"
+        [class.active]="selectedCategory() === cat"
+        (click)="selectCategory(cat)"
+      >
+        {{ cat }}
+      </button>
+    }
+  </div>
+</section>
+
+@if (loading()) {
+  <p class="state">Loading products...</p>
+} @else if (error() && products().length === 0) {
+  <p class="state error">{{ error() }}</p>
+} @else {
+  <div class="grid">
+    @for (product of products(); track product.id) {
+      <a class="card" [routerLink]="['/products', product.id]">
+        <div class="image-wrap">
+          <img [src]="product.image" [alt]="product.title" loading="lazy" />
+        </div>
+        <div class="body">
+          <span class="category">{{ product.category }}</span>
+          <h2>{{ product.title }}</h2>
+          <div class="row">
+            <strong>{{ product.price | currency }}</strong>
+            <button type="button" class="btn" (click)="addToCart(product, $event)">Add</button>
+          </div>
+        </div>
+      </a>
+    }
+  </div>
+}

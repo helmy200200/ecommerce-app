@@ -1,0 +1,26 @@
+<a routerLink="/" class="back">Back to products</a>
+
+@if (loading()) {
+  <p class="state">Loading product...</p>
+} @else if (error() || !product()) {
+  <p class="state error">{{ error() || 'Product not found.' }}</p>
+} @else {
+  <article class="detail">
+    <div class="media">
+      <img [src]="product()!.image" [alt]="product()!.title" />
+    </div>
+    <div class="info">
+      <span class="category">{{ product()!.category }}</span>
+      <h1>{{ product()!.title }}</h1>
+      <p class="price">{{ product()!.price | currency }}</p>
+      @if (product()!.rating; as rating) {
+        <p class="rating">Rating {{ rating.rate }} ({{ rating.count }} reviews)</p>
+      }
+      <p class="desc">{{ product()!.description }}</p>
+      <button type="button" class="btn" (click)="addToCart()">
+        {{ added() ? 'Added to cart' : 'Add to cart' }}
+      </button>
+      <a routerLink="/cart" class="cart-link">View cart</a>
+    </div>
+  </article>
+}
